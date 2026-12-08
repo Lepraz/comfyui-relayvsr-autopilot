@@ -1,0 +1,716 @@
+{
+  "id": "d004ae30-3311-43df-a484-d8d666eb1944",
+  "revision": 0,
+  "last_node_id": 19,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 3,
+      "type": "UNETLoader",
+      "pos": [
+        -2034.7916241540702,
+        -169.78769910559947
+      ],
+      "size": [
+        350.73053231811514,
+        94.19904609069818
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "UNETLoader",
+        "models": [
+          {
+            "name": "relayvsr_x2_lightx2v_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
+            "directory": "diffusion_models"
+          },
+          {
+            "name": "relayvsr_x4_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x4_int8_convrot.safetensors",
+            "directory": "diffusion_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "relayvsr_x2_lightx2v_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "relayvsr_x2_lightx2v_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        -1644.1072259747189,
+        -166.322332332607
+      ],
+      "size": [
+        375.6719224072265,
+        78.02669253723138
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "relayvsr_flash_vae_x2_fp32.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors",
+            "directory": "vae"
+          },
+          {
+            "name": "relayvsr_flash_vae_x4_fp32.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x4_fp32.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "relayvsr_flash_vae_x2_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "relayvsr_flash_vae_x2_fp32.safetensors"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 5,
+      "type": "VAELoader",
+      "pos": [
+        -1644.4228342139847,
+        -10.570149038355654
+      ],
+      "size": [
+        387.23005742150895,
+        81.81668695916733
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "relayvsr_flash_vae_x2_fp32.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors",
+            "directory": "vae"
+          },
+          {
+            "name": "relayvsr_flash_vae_x4_fp32.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x4_fp32.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "relayvsr_flash_vae_x4_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "relayvsr_flash_vae_x4_fp32.safetensors"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 6,
+      "type": "UNETLoader",
+      "pos": [
+        -2028.0972396279533,
+        -13.801304268729556
+      ],
+      "size": [
+        343.55714888214106,
+        86.99902778015132
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "UNETLoader",
+        "models": [
+          {
+            "name": "relayvsr_x2_lightx2v_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
+            "directory": "diffusion_models"
+          },
+          {
+            "name": "relayvsr_x4_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x4_int8_convrot.safetensors",
+            "directory": "diffusion_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "relayvsr_x4_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "relayvsr_x4_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 7,
+      "type": "MarkdownNote",
+      "pos": [
+        -2002.4434682919089,
+        -696.2412194606289
+      ],
+      "size": [
+        720.3669312215854,
+        437.79889948175116
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Setup guide - Step 1: model weights",
+      "properties": {},
+      "widgets_values": [
+        "# Step 1 - Model weights\n\n## Download the weights:\n\n -  [diffusion_models](https://huggingface.co/Comfy-Org/RelayVSR/tree/main/diffusion_models)\n -  [vae](https://huggingface.co/Comfy-Org/RelayVSR/tree/main/vae)\n\nYou need **both** the x2 and the x4 weights.\nThe autopilot picks the right pair automatically for your target resolution.\n\n## Place them like this:\n\n```\n📂 ComfyUI/\n└── 📂 models/\n    ├── 📂 diffusion_models/\n    │   ├── relayvsr_x2_lightx2v_int8_convrot.safetensors\n    │   └── relayvsr_x4_int8_convrot.safetensors\n    └── 📂 vae/\n        ├── relayvsr_flash_vae_x2_fp32.safetensors\n        └── relayvsr_flash_vae_x4_fp32.safetensors\n```\n\n# ⇩⇩ Select the weights in the matching nodes below ⇩⇩\n\n## P.S. These nodes take no part in the processing graph - they are a checklist only."
+      ],
+      "widgets_values_named": {
+        "text": "# Step 1 - Model weights\n\n## Download the weights:\n\n -  [diffusion_models](https://huggingface.co/Comfy-Org/RelayVSR/tree/main/diffusion_models)\n -  [vae](https://huggingface.co/Comfy-Org/RelayVSR/tree/main/vae)\n\nYou need **both** the x2 and the x4 weights.\nThe autopilot picks the right pair automatically for your target resolution.\n\n## Place them like this:\n\n```\n📂 ComfyUI/\n└── 📂 models/\n    ├── 📂 diffusion_models/\n    │   ├── relayvsr_x2_lightx2v_int8_convrot.safetensors\n    │   └── relayvsr_x4_int8_convrot.safetensors\n    └── 📂 vae/\n        ├── relayvsr_flash_vae_x2_fp32.safetensors\n        └── relayvsr_flash_vae_x4_fp32.safetensors\n```\n\n# ⇩⇩ Select the weights in the matching nodes below ⇩⇩\n\n## P.S. These nodes take no part in the processing graph - they are a checklist only."
+      },
+      "color": "#7ba1d5",
+      "bgcolor": "#31373f"
+    },
+    {
+      "id": 8,
+      "type": "MarkdownNote",
+      "pos": [
+        -1046.9519868532445,
+        -726.4963793510381
+      ],
+      "size": [
+        760.0550050741247,
+        461.0308773259894
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Setup guide - Step 2: ffmpeg and ffprobe",
+      "properties": {},
+      "widgets_values": [
+        "# Step 2 - ffmpeg and ffprobe\n\nThese are the two console tools from the free, open-source FFmpeg suite. The autopilot needs them to split the video into chunks and to concat the result back.\n\nDownload [here](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip) or [here](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases).\n\nThey are just two .exe files - keep them anywhere you like, for example C:\\ffmpeg\\bin:\n\n```\nC:\\ffmpeg\\\n└── bin\\\n    ├── ffmpeg.exe   <- these two files\n    └── ffprobe.exe\n```\n\nThe system must be able to see them (PATH), because the script looks them up with `which`.\n\n## Add the bin folder to PATH:\n\nWin + R -> sysdm.cpl -> Advanced tab -> Environment Variables\nUnder \"User variables\" find Path -> Edit -> New -> enter C:\\ffmpeg\\bin -> OK.\n\nThen open PowerShell and verify the installation:\n\n`ffmpeg -version`\n\n`ffprobe -version`\n\nEach command must print a version number. If both do - you are done here, move on to the next step."
+      ],
+      "widgets_values_named": {
+        "text": "# Step 2 - ffmpeg and ffprobe\n\nThese are the two console tools from the free, open-source FFmpeg suite. The autopilot needs them to split the video into chunks and to concat the result back.\n\nDownload [here](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip) or [here](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases).\n\nThey are just two .exe files - keep them anywhere you like, for example C:\\ffmpeg\\bin:\n\n```\nC:\\ffmpeg\\\n└── bin\\\n    ├── ffmpeg.exe   <- these two files\n    └── ffprobe.exe\n```\n\nThe system must be able to see them (PATH), because the script looks them up with `which`.\n\n## Add the bin folder to PATH:\n\nWin + R -> sysdm.cpl -> Advanced tab -> Environment Variables\nUnder \"User variables\" find Path -> Edit -> New -> enter C:\\ffmpeg\\bin -> OK.\n\nThen open PowerShell and verify the installation:\n\n`ffmpeg -version`\n\n`ffprobe -version`\n\nEach command must print a version number. If both do - you are done here, move on to the next step."
+      },
+      "color": "#7ba1d5",
+      "bgcolor": "#31373f"
+    },
+    {
+      "id": 9,
+      "type": "PixaromaLabel",
+      "pos": [
+        -964.7067927718601,
+        3.7029555970118992
+      ],
+      "size": [
+        1140,
+        114
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfyui-pixaroma",
+        "ver": "1.3.75",
+        "Node name for S&R": "PixaromaLabel",
+        "aux_id": "pixaroma/ComfyUI-Pixaroma",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "{\"text\":\"Relay-VSR Autopilot Upscaler\",\"fontSize\":94,\"fontFamily\":\"Impact\",\"fontColor\":\"#a3e635\",\"textAlign\":\"left\",\"backgroundColor\":\"transparent\",\"padding\":10,\"borderRadius\":6,\"opacity\":0.7,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      ],
+      "widgets_values_named": {
+        "label_json": "{\"text\":\"Relay-VSR Autopilot Upscaler\",\"fontSize\":94,\"fontFamily\":\"Impact\",\"fontColor\":\"#a3e635\",\"textAlign\":\"left\",\"backgroundColor\":\"transparent\",\"padding\":10,\"borderRadius\":6,\"opacity\":0.7,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      },
+      "color": "rgba(0,0,0,0)",
+      "bgcolor": "rgba(0,0,0,0)"
+    },
+    {
+      "id": 10,
+      "type": "PixaromaLabel",
+      "pos": [
+        -1687.478047920158,
+        -841.4905058058733
+      ],
+      "size": [
+        60,
+        81
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfyui-pixaroma",
+        "ver": "1.3.75",
+        "Node name for S&R": "PixaromaLabel",
+        "aux_id": "pixaroma/ComfyUI-Pixaroma",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "{\"text\":\"1\",\"fontSize\":61,\"fontFamily\":\"Impact\",\"fontColor\":\"#a3e635\",\"textAlign\":\"left\",\"backgroundColor\":\"transparent\",\"padding\":10,\"borderRadius\":6,\"opacity\":0.7,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      ],
+      "widgets_values_named": {
+        "label_json": "{\"text\":\"1\",\"fontSize\":61,\"fontFamily\":\"Impact\",\"fontColor\":\"#a3e635\",\"textAlign\":\"left\",\"backgroundColor\":\"transparent\",\"padding\":10,\"borderRadius\":6,\"opacity\":0.7,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      },
+      "color": "rgba(0,0,0,0)",
+      "bgcolor": "rgba(0,0,0,0)"
+    },
+    {
+      "id": 11,
+      "type": "PixaromaLabel",
+      "pos": [
+        -707.0246169172192,
+        -853.3686897160836
+      ],
+      "size": [
+        60,
+        81
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfyui-pixaroma",
+        "ver": "1.3.75",
+        "Node name for S&R": "PixaromaLabel",
+        "aux_id": "pixaroma/ComfyUI-Pixaroma",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "{\"text\":\"2\",\"fontSize\":61,\"fontFamily\":\"Impact\",\"fontColor\":\"#a3e635\",\"textAlign\":\"left\",\"backgroundColor\":\"transparent\",\"padding\":10,\"borderRadius\":6,\"opacity\":0.7,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      ],
+      "widgets_values_named": {
+        "label_json": "{\"text\":\"2\",\"fontSize\":61,\"fontFamily\":\"Impact\",\"fontColor\":\"#a3e635\",\"textAlign\":\"left\",\"backgroundColor\":\"transparent\",\"padding\":10,\"borderRadius\":6,\"opacity\":0.7,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      },
+      "color": "rgba(0,0,0,0)",
+      "bgcolor": "rgba(0,0,0,0)"
+    },
+    {
+      "id": 12,
+      "type": "MarkdownNote",
+      "pos": [
+        62.88440987873089,
+        -719.999996742266
+      ],
+      "size": [
+        765.1459474569372,
+        415.93999042968267
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Setup guide - Step 3: install the autopilot",
+      "properties": {},
+      "widgets_values": [
+        "# Step 3 - Install the autopilot\n\nOpen the ComfyUI/custom_nodes folder, click the address bar in Explorer, type CMD and press Enter. In the command prompt that opens, paste:\n\n```\ngit clone https://github.com/Lepraz/comfyui-relayvsr-autopilot.git\n```\n\nPress Enter - this installs the RelayVSR autopilot.\n\nAlternative: open ComfyUI Manager, choose \"Install via Git URL\" and paste the same link there:\n\n```\nhttps://github.com/Lepraz/comfyui-relayvsr-autopilot.git\n```\n\nIf everything went well, you will get this folder structure:\n\n```\n📂 ComfyUI/\n└── 📂 custom_nodes/\n    └── 📂 comfyui-relayvsr-autopilot/\n        ├── 📂 tools/\n        └── 📂 workflows/\n```\n\nRestart ComfyUI afterwards."
+      ],
+      "widgets_values_named": {
+        "text": "# Step 3 - Install the autopilot\n\nOpen the ComfyUI/custom_nodes folder, click the address bar in Explorer, type CMD and press Enter. In the command prompt that opens, paste:\n\n```\ngit clone https://github.com/Lepraz/comfyui-relayvsr-autopilot.git\n```\n\nPress Enter - this installs the RelayVSR autopilot.\n\nAlternative: open ComfyUI Manager, choose \"Install via Git URL\" and paste the same link there:\n\n```\nhttps://github.com/Lepraz/comfyui-relayvsr-autopilot.git\n```\n\nIf everything went well, you will get this folder structure:\n\n```\n📂 ComfyUI/\n└── 📂 custom_nodes/\n    └── 📂 comfyui-relayvsr-autopilot/\n        ├── 📂 tools/\n        └── 📂 workflows/\n```\n\nRestart ComfyUI afterwards."
+      },
+      "color": "#7ba1d5",
+      "bgcolor": "#31373f"
+    },
+    {
+      "id": 13,
+      "type": "PixaromaLabel",
+      "pos": [
+        425.44035467005835,
+        -846.9788189763691
+      ],
+      "size": [
+        60,
+        81
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfyui-pixaroma",
+        "ver": "1.3.75",
+        "Node name for S&R": "PixaromaLabel",
+        "aux_id": "pixaroma/ComfyUI-Pixaroma",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "{\"text\":\"3\",\"fontSize\":61,\"fontFamily\":\"Impact\",\"fontColor\":\"#a3e635\",\"textAlign\":\"left\",\"backgroundColor\":\"transparent\",\"padding\":10,\"borderRadius\":6,\"opacity\":0.7,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      ],
+      "widgets_values_named": {
+        "label_json": "{\"text\":\"3\",\"fontSize\":61,\"fontFamily\":\"Impact\",\"fontColor\":\"#a3e635\",\"textAlign\":\"left\",\"backgroundColor\":\"transparent\",\"padding\":10,\"borderRadius\":6,\"opacity\":0.7,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      },
+      "color": "rgba(0,0,0,0)",
+      "bgcolor": "rgba(0,0,0,0)"
+    },
+    {
+      "id": 14,
+      "type": "RelayVSRLaunchButton",
+      "pos": [
+        234.13805348414112,
+        30.073406568355512
+      ],
+      "size": [
+        360,
+        110
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfyui_fearnworksnodes",
+        "ver": "0.1.2",
+        "Node name for S&R": "RelayVSRLaunchButton"
+      },
+      "widgets_values": [
+        null,
+        null
+      ],
+      "widgets_values_named": {
+        "Launch GUI launcher": null,
+        "Launch / open web launcher": null
+      },
+      "color": "#aecf2a",
+      "bgcolor": "#393e25"
+    },
+    {
+      "id": 15,
+      "type": "PixaromaLabel",
+      "pos": [
+        1527.161813974716,
+        -840.0402989196278
+      ],
+      "size": [
+        60,
+        81
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfyui-pixaroma",
+        "ver": "1.3.75",
+        "Node name for S&R": "PixaromaLabel",
+        "aux_id": "pixaroma/ComfyUI-Pixaroma",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "{\"text\":\"4\",\"fontSize\":61,\"fontFamily\":\"Impact\",\"fontColor\":\"#a3e635\",\"textAlign\":\"left\",\"backgroundColor\":\"transparent\",\"padding\":10,\"borderRadius\":6,\"opacity\":0.7,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      ],
+      "widgets_values_named": {
+        "label_json": "{\"text\":\"4\",\"fontSize\":61,\"fontFamily\":\"Impact\",\"fontColor\":\"#a3e635\",\"textAlign\":\"left\",\"backgroundColor\":\"transparent\",\"padding\":10,\"borderRadius\":6,\"opacity\":0.7,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      },
+      "color": "rgba(0,0,0,0)",
+      "bgcolor": "rgba(0,0,0,0)"
+    },
+    {
+      "id": 16,
+      "type": "PixaromaLabel",
+      "pos": [
+        731.2404391663671,
+        11.912182399645832
+      ],
+      "size": [
+        60,
+        81
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfyui-pixaroma",
+        "ver": "1.3.75",
+        "Node name for S&R": "PixaromaLabel",
+        "aux_id": "pixaroma/ComfyUI-Pixaroma",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "{\"text\":\"5\",\"fontSize\":61,\"fontFamily\":\"Impact\",\"fontColor\":\"#a3e635\",\"textAlign\":\"left\",\"backgroundColor\":\"transparent\",\"padding\":10,\"borderRadius\":6,\"opacity\":0.7,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      ],
+      "widgets_values_named": {
+        "label_json": "{\"text\":\"5\",\"fontSize\":61,\"fontFamily\":\"Impact\",\"fontColor\":\"#a3e635\",\"textAlign\":\"left\",\"backgroundColor\":\"transparent\",\"padding\":10,\"borderRadius\":6,\"opacity\":0.7,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      },
+      "color": "rgba(0,0,0,0)",
+      "bgcolor": "rgba(0,0,0,0)"
+    },
+    {
+      "id": 17,
+      "type": "PixaromaLabel",
+      "pos": [
+        633.7535464002535,
+        10.704385889025748
+      ],
+      "size": [
+        81,
+        81
+      ],
+      "flags": {
+        "no_title": true
+      },
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfyui-pixaroma",
+        "ver": "1.3.75",
+        "Node name for S&R": "PixaromaLabel",
+        "aux_id": "pixaroma/ComfyUI-Pixaroma",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "{\"text\":\"←\",\"fontSize\":61,\"fontFamily\":\"Impact\",\"fontColor\":\"#a3e635\",\"textAlign\":\"left\",\"backgroundColor\":\"transparent\",\"padding\":10,\"borderRadius\":6,\"opacity\":0.7,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      ],
+      "widgets_values_named": {
+        "label_json": "{\"text\":\"←\",\"fontSize\":61,\"fontFamily\":\"Impact\",\"fontColor\":\"#a3e635\",\"textAlign\":\"left\",\"backgroundColor\":\"transparent\",\"padding\":10,\"borderRadius\":6,\"opacity\":0.7,\"fontWeight\":\"normal\",\"lineHeight\":1}"
+      },
+      "color": "rgba(0,0,0,0)",
+      "bgcolor": "rgba(0,0,0,0)"
+    },
+    {
+      "id": 18,
+      "type": "MarkdownNote",
+      "pos": [
+        1174.1744120670628,
+        -704.4041619695623
+      ],
+      "size": [
+        768.8575104897959,
+        395.89436518850334
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Setup guide - Step 4: tkinter for the GUI launcher",
+      "properties": {},
+      "widgets_values": [
+        "# Step 4 - tkinter for the GUI launcher (optional)\n\n### The tool is now installed and can be started in two ways: the classic GUI launcher and the web launcher.\n### The web launcher already works right now - in the \"RelayVSR Autopilot Launcher\" node click \"Launch / open web launcher\".\n\n<br>\n\n- If you use the **portable** ComfyUI, the GUI launcher will probably not start.\n  In the portable build (python_embeded) the developers deliberately strip tkinter out\n  (the tcl and tk folders plus tcl86t.dll / tk86t.dll) to keep the archive small, because\n  ComfyUI itself runs in a browser and does not need Python's windowed GUI.\n  tkinter is Python's standard library for building graphical interfaces: windows, buttons,\n  input fields, menus and file dialogs. It is essentially a wrapper around the Tcl/Tk engine.\n\n<br>\n\n- To fix this, install the **same Python version that ComfyUI uses**, then run\n  install_tkinter_embedded.bat from\n  \\ComfyUI\\custom_nodes\\comfyui-relayvsr-autopilot\\tools\n  The script finds that Python in your operating system and, if it is compatible with\n  python_embeded, copies the required tkinter library files into the python_embeded folder\n  of your ComfyUI.\n\n<br>\n\n- Which version do you need? Open the ComfyUI console right after startup, scroll to the very\n  top, find the \"Using Python\" line and note the version. Then go to\n  [python.org/downloads/windows](https://www.python.org/downloads/windows/), press Ctrl+F,\n  search for that version (for example 3.13.14), install it, and run install_tkinter_embedded.bat\n  from \\ComfyUI\\custom_nodes\\comfyui-relayvsr-autopilot\\tools"
+      ],
+      "widgets_values_named": {
+        "text": "# Step 4 - tkinter for the GUI launcher (optional)\n\n### The tool is now installed and can be started in two ways: the classic GUI launcher and the web launcher.\n### The web launcher already works right now - in the \"RelayVSR Autopilot Launcher\" node click \"Launch / open web launcher\".\n\n<br>\n\n- If you use the **portable** ComfyUI, the GUI launcher will probably not start.\n  In the portable build (python_embeded) the developers deliberately strip tkinter out\n  (the tcl and tk folders plus tcl86t.dll / tk86t.dll) to keep the archive small, because\n  ComfyUI itself runs in a browser and does not need Python's windowed GUI.\n  tkinter is Python's standard library for building graphical interfaces: windows, buttons,\n  input fields, menus and file dialogs. It is essentially a wrapper around the Tcl/Tk engine.\n\n<br>\n\n- To fix this, install the **same Python version that ComfyUI uses**, then run\n  install_tkinter_embedded.bat from\n  \\ComfyUI\\custom_nodes\\comfyui-relayvsr-autopilot\\tools\n  The script finds that Python in your operating system and, if it is compatible with\n  python_embeded, copies the required tkinter library files into the python_embeded folder\n  of your ComfyUI.\n\n<br>\n\n- Which version do you need? Open the ComfyUI console right after startup, scroll to the very\n  top, find the \"Using Python\" line and note the version. Then go to\n  [python.org/downloads/windows](https://www.python.org/downloads/windows/), press Ctrl+F,\n  search for that version (for example 3.13.14), install it, and run install_tkinter_embedded.bat\n  from \\ComfyUI\\custom_nodes\\comfyui-relayvsr-autopilot\\tools"
+      },
+      "color": "#7ba1d5",
+      "bgcolor": "#31373f"
+    },
+    {
+      "id": 19,
+      "type": "MarkdownNote",
+      "pos": [
+        1061.08202600477,
+        -140.40206881158127
+      ],
+      "size": [
+        668.9456118597891,
+        468.63802255820946
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Settings guide - how to choose values",
+      "properties": {},
+      "widgets_values": [
+        "# [Workflow by GoldGazeR](https://www.youtube.com/@Bla-Bla-ComfyUI)\n\n### Why does this workflow exist?\n\nStandard RelayVSR graphs cannot split a video file into fragments, so long clips overflow RAM: the job either fails with an error, or becomes a bottleneck and freezes the whole system. The single most important setting here is **chunk length** - when you convert to 4K, one frame in memory is close to 100 MB, so the longer the fragment, the more RAM it needs.\n\n# Memory: the real limit is RAM, not VRAM\n\n## One 4K frame inside ComfyUI is about 100 MB (float32)\n\n| target | chunk-sec | peak RAM | verdict |\n| :--- | :--- | :--- | :--- |\n| 4K | 15 | ~90-110 GB | ❌ freeze |\n| 4K | 8 | ~50-60 GB | ⚠️ |\n| 4K | 5 | ~30-35 GB | ✅ |\n| 4K | 4 | ~25 GB | ✅ safe |\n| 2K | 10 | ~15-20 GB | ✅ |\n| HD | 15 | ~8-10 GB | ✅ |\n\nUse the table to pick your chunk length: for example, with 32 GB of RAM installed, 4 seconds is the safe choice for 4K.\n\n## Re-encode CRF\n\nCRF (Constant Rate Factor) is the constant-quality mode of the x264 encoder. You set a quality target instead of a bitrate: the encoder decides how many bits to spend on each frame - more for complex scenes, fewer for static ones. This setting controls the file size: the lower the CRF, the bigger the file and the higher the quality.\n\nGuidelines: 16-18 is visually almost lossless, 20-23 is a good compromise, 28+ shows visible degradation. The default is 17 - best left alone, but feel free to experiment.\n\nNote: it is used only for the fallback concat re-encode; a plain `-c copy` concat ignores it.\n\n## Fast split (-c copy, no re-encode)\n\nThis controls how the source is cut into chunks.\n\n- Off (default): ffmpeg re-encodes the video and forces keyframes exactly every N seconds (-force_key_frames). The cut is exact - chunks are exactly as long as you asked. The price is one extra full encoding pass.\n\n- On: the stream is simply copied (-c copy) with no re-encoding. This is very fast (seconds instead of minutes) and lossless. But cuts can only land on keyframes, and those were placed wherever the author of the video wanted. So the boundaries snap to them: you ask for 5 s and may get chunks of 8, 12 or even 20 seconds - which means a higher RAM peak than planned.\n\n## Retries per chunk\n\nHow many times to retry a single chunk if it fails. The whole cycle is repeated: upload to ComfyUI -> queue -> wait -> download -> resolution check.\n\n- 1 (default) = 1 main attempt + 1 retry = 2 tries in total.\n- 0 = fail immediately (useful for debugging - you see the real error at once).\n- 3 = up to 4 tries, with a 2 second pause between them.\n\nIt saves you from random failures: ComfyUI hit an OOM on one chunk, the network blinked, the server restarted, a file was not fully written yet. The seed of each chunk is fixed, so a retry produces the same result.\n\nIt does not fix systematic errors - a missing node, a wrong model or a wrong resolution will fail every time and only waste time. And if OOM repeats consistently, lower the chunk length instead of raising retries."
+      ],
+      "widgets_values_named": {
+        "text": "# [Workflow by GoldGazeR](https://www.youtube.com/@Bla-Bla-ComfyUI)\n\n### Why does this workflow exist?\n\nStandard RelayVSR graphs cannot split a video file into fragments, so long clips overflow RAM: the job either fails with an error, or becomes a bottleneck and freezes the whole system. The single most important setting here is **chunk length** - when you convert to 4K, one frame in memory is close to 100 MB, so the longer the fragment, the more RAM it needs.\n\n# Memory: the real limit is RAM, not VRAM\n\n## One 4K frame inside ComfyUI is about 100 MB (float32)\n\n| target | chunk-sec | peak RAM | verdict |\n| :--- | :--- | :--- | :--- |\n| 4K | 15 | ~90-110 GB | ❌ freeze |\n| 4K | 8 | ~50-60 GB | ⚠️ |\n| 4K | 5 | ~30-35 GB | ✅ |\n| 4K | 4 | ~25 GB | ✅ safe |\n| 2K | 10 | ~15-20 GB | ✅ |\n| HD | 15 | ~8-10 GB | ✅ |\n\nUse the table to pick your chunk length: for example, with 32 GB of RAM installed, 4 seconds is the safe choice for 4K.\n\n## Re-encode CRF\n\nCRF (Constant Rate Factor) is the constant-quality mode of the x264 encoder. You set a quality target instead of a bitrate: the encoder decides how many bits to spend on each frame - more for complex scenes, fewer for static ones. This setting controls the file size: the lower the CRF, the bigger the file and the higher the quality.\n\nGuidelines: 16-18 is visually almost lossless, 20-23 is a good compromise, 28+ shows visible degradation. The default is 17 - best left alone, but feel free to experiment.\n\nNote: it is used only for the fallback concat re-encode; a plain `-c copy` concat ignores it.\n\n## Fast split (-c copy, no re-encode)\n\nThis controls how the source is cut into chunks.\n\n- Off (default): ffmpeg re-encodes the video and forces keyframes exactly every N seconds (-force_key_frames). The cut is exact - chunks are exactly as long as you asked. The price is one extra full encoding pass.\n\n- On: the stream is simply copied (-c copy) with no re-encoding. This is very fast (seconds instead of minutes) and lossless. But cuts can only land on keyframes, and those were placed wherever the author of the video wanted. So the boundaries snap to them: you ask for 5 s and may get chunks of 8, 12 or even 20 seconds - which means a higher RAM peak than planned.\n\n## Retries per chunk\n\nHow many times to retry a single chunk if it fails. The whole cycle is repeated: upload to ComfyUI -> queue -> wait -> download -> resolution check.\n\n- 1 (default) = 1 main attempt + 1 retry = 2 tries in total.\n- 0 = fail immediately (useful for debugging - you see the real error at once).\n- 3 = up to 4 tries, with a 2 second pause between them.\n\nIt saves you from random failures: ComfyUI hit an OOM on one chunk, the network blinked, the server restarted, a file was not fully written yet. The seed of each chunk is fixed, so a retry produces the same result.\n\nIt does not fix systematic errors - a missing node, a wrong model or a wrong resolution will fail every time and only waste time. And if OOM repeats consistently, lower the chunk length instead of raising retries."
+      },
+      "color": "#7ba1d5",
+      "bgcolor": "#31373f"
+    }
+  ],
+  "links": [],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Step 1 - Install the model weights",
+      "bounding": [
+        -2059.7079739041387,
+        -901.2470514876667,
+        844.4076811916502,
+        1059.3074296166992
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Step 2 - Install ffmpeg and ffprobe",
+      "bounding": [
+        -1106.3938453547748,
+        -900.1937913561842,
+        892.1726002297728,
+        671.508193404138
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Step 3 - Install the autopilot",
+      "bounding": [
+        -25.779063544746933,
+        -895.0334601201985,
+        983.2024972711738,
+        666.6573999125688
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "Launch the Relay-VSR Autopilot",
+      "bounding": [
+        -1029.919812097113,
+        -151.39474269385065,
+        1993.2834966682362,
+        476.922348384845
+      ],
+      "color": "#000000",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "Step 4 - Install tkinter (GUI launcher)",
+      "bounding": [
+        1044.7348672644412,
+        -888.7185277938943,
+        1036.875988503416,
+        620.4080389050287
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.620921323059155,
+      "offset": [
+        1675.7172767515954,
+        642.7653365301987
+      ]
+    },
+    "frontendVersion": "1.59.10",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

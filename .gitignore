@@ -1,0 +1,46 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# ---- Local runtime data (never commit) ----
+tools/jobs/
+tools/launcher_settings.json
+tools/tkinter_kit/
+tools/ffmpeg/
+*.log
+*_relayvsr/
+relayvsr_result/
+*.concat.txt
+
+# ---- Test media ----
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.avi
+*.m4v
+*.mpg
+*.mpeg
+*.ts
+*.m2ts
+*.wmv
+*.flv
+
+# ---- Model weights (downloaded separately) ----
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+
+# ---- OS / editors ----
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
+*.swp
