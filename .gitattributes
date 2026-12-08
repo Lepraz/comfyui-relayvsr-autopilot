@@ -1,0 +1,26 @@
+# Sources: LF in repo and in working tree
+*.py    text eol=lf
+*.js    text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.sh    text eol=lf
+
+# Windows scripts MUST stay CRLF, otherwise cmd.exe misparses them
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+
+# Everything else: auto-detect text, store as LF
+* text=auto
+
+# Binaries
+*.png   binary
+*.jpg   binary
+*.gif   binary
+*.ico   binary
+*.mp4   binary
+*.mkv   binary
+*.safetensors binary
+*.pyd   binary
+*.dll   binary
