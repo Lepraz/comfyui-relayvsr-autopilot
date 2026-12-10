@@ -6,18 +6,24 @@ Node with launch buttons + server routes:
   GET /relayvsr/launch_gui  start the tkinter GUI launcher
   GET /relayvsr/status      what is really running
   GET /relayvsr/stop_gui    close the GUI launcher
+  GET /relayvsr/stop_web    stop the web launcher
 
-Every child process writes to tools/gui_launch.log or tools/web_launch.log,
-so a failure is never silent again.
+The web button is build-aware: it reads RELAYVSR_BUILD from the web script,
+reuses a running server of that build, replaces an older instance of itself,
+skips ports owned by other applications, waits long enough for a cold start
+and reports the real error from tools/web_launch.log.
 """
 
 import asyncio
+import json
 import os
+import re
 import shutil
-import socket
+import signal
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -30,16 +36,18 @@ WEB_LOG = TOOLS / "web_launch.log"
 
 IS_WIN = os.name == "nt"
 NO_WINDOW = 0x08000000 if IS_WIN else 0          # CREATE_NO_WINDOW
+PORT_SCAN = 12                                   # 8765..8776
 
 try:
     PORT = int(os.environ.get("RELAYVSR_WEB_PORT", "8765"))
 except ValueError:
     PORT = 8765
-WEB_URL = "http://127.0.0.1:%d/" % PORT
+
 WEB_DIRECTORY = "./web"
 
 _GUI_PROC = None
 _WEB_PROC = None
+_WEB_PORT = PORT
 
 
 # ------------------------------------------------------------------ helpers
@@ -62,6 +70,223 @@ def _console_exe(path):
     return p
 
 
+def _url(port):
+    return "http://127.0.0.1:%d/" % port
+
+
+def _tail(path, limit=1600):
+    try:
+        return Path(path).read_text(encoding="utf-8", errors="replace")[-limit:].strip()
+    except Exception:
+        return ""
+
+
+def _alive(proc):
+    return proc is not None and proc.poll() is None
+
+
+def _spawn(exe, script, log_path):
+    with open(log_path, "ab") as fh:
+        fh.write(("\n===== %s  %s =====\n"
+                  % (time.strftime("%Y-%m-%d %H:%M:%S"), script.name)).encode("utf-8"))
+    with open(log_path, "ab", buffering=0) as fh:
+        return subprocess.Popen([exe, "-u", str(script)], cwd=str(TOOLS),
+                                stdin=subprocess.DEVNULL, stdout=fh,
+                                stderr=subprocess.STDOUT, env=_clean_env(),
+                                creationflags=NO_WINDOW)
+
+
+def _port_busy(port):
+    import socket
+    with socket.socket() as s:
+        s.settimeout(0.4)
+        return s.connect_ex(("127.0.0.1", port)) == 0
+
+
+def _http_get(url, timeout=1.5):
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as r:
+            return r.status, r.read(200000).decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.code, ""
+    except Exception:
+        return None, ""
+
+
+def _port_owner(port):
+    try:
+        if IS_WIN:
+            out = subprocess.run(["netstat", "-ano"], capture_output=True, text=True,
+                                 timeout=15, creationflags=NO_WINDOW).stdout
+            for line in out.splitlines():
+                f = line.split()
+                if len(f) >= 5 and f[0].upper() == "TCP" and f[3].upper() == "LISTENING":
+                    if f[1].rsplit(":", 1)[-1] == str(port):
+                        return int(f[-1])
+        else:
+            out = subprocess.run(["lsof", "-ti", "tcp:%d" % port],
+                                 capture_output=True, text=True, timeout=15).stdout
+            for line in out.split():
+                return int(line)
+    except Exception:
+        pass
+    return None
+
+
+def _kill_pid(pid, tree=True):
+    if not pid or pid == os.getpid():
+        return False
+    try:
+        if IS_WIN:
+            args = ["taskkill", "/PID", str(pid)]
+            if tree:
+                args.append("/T")
+            args.append("/F")
+            subprocess.run(args, capture_output=True, timeout=20,
+                           creationflags=NO_WINDOW)
+        else:
+            os.kill(pid, signal.SIGTERM)
+        return True
+    except Exception:
+        return False
+
+
+# ------------------------------------------------------------------ web launcher
+def _web_build():
+    """Expected build, read from the script itself - no hardcoded number here."""
+    try:
+        text = WEB_SCRIPT.read_text(encoding="utf-8", errors="replace")
+        m = re.search(r"^RELAYVSR_BUILD\s*=\s*(\d+)", text, re.M)
+        if m:
+            return int(m.group(1))
+    except Exception:
+        pass
+    return None
+
+
+def _web_info(port):
+    st, body = _http_get("http://127.0.0.1:%d/api/build" % port)
+    if st == 200:
+        try:
+            j = json.loads(body)
+            if isinstance(j, dict) and "build" in j:
+                return j
+        except Exception:
+            pass
+    return None
+
+
+def _web_alive(port):
+    if _web_info(port) is not None:
+        return True
+    st, body = _http_get("http://127.0.0.1:%d/api/status" % port)
+    return st == 200 and "running" in body
+
+
+def _is_relayvsr(port):
+    if _web_info(port) is not None:
+        return True
+    st, page = _http_get("http://127.0.0.1:%d/" % port, 2.0)
+    return st == 200 and "relayvsr" in page.lower()
+
+
+def _find_web(want):
+    for p in range(PORT, PORT + PORT_SCAN):
+        if not _port_busy(p):
+            continue
+        info = _web_info(p)
+        if info is not None and (want is None or info.get("build") == want):
+            return p, info
+    return None, None
+
+
+def _start_web():
+    global _WEB_PROC, _WEB_PORT
+    if not WEB_SCRIPT.exists():
+        return {"ok": False, "error": "Web launcher not found:\n%s" % WEB_SCRIPT}
+
+    want = _web_build()
+    notes = []
+
+    # 1. a server of the right build is already up (started by us or by the bat)
+    p, info = _find_web(want)
+    if p is not None:
+        _WEB_PORT = p
+        return {"ok": True, "already": True, "url": _url(p), "port": p,
+                "build": info.get("build"), "pid": info.get("pid")}
+
+    # 2. pick a port: replace our own older instance, never touch foreign apps
+    port = None
+    for p in range(PORT, PORT + PORT_SCAN):
+        if not _port_busy(p):
+            port = p
+            break
+        if _is_relayvsr(p):
+            pid = _port_owner(p)
+            notes.append("port %d: older RelayVSR server (pid %s) - replacing it" % (p, pid))
+            if _kill_pid(pid):
+                for _ in range(40):
+                    time.sleep(0.15)
+                    if not _port_busy(p):
+                        port = p
+                        break
+            if port is not None:
+                break
+            notes.append("port %d: could not be freed" % p)
+        else:
+            notes.append("port %d belongs to another application - skipped" % p)
+
+    if port is None:
+        return {"ok": False,
+                "error": "No usable port in %d..%d.\n%s\n\n"
+                         "Set RELAYVSR_WEB_PORT to a free port and restart ComfyUI."
+                         % (PORT, PORT + PORT_SCAN - 1, "\n".join(notes))}
+
+    # 3. start it and actually wait for the HTTP endpoint
+    exe = str(_console_exe(Path(sys.executable)))
+    try:
+        proc = _spawn(exe, WEB_SCRIPT, WEB_LOG)
+    except Exception as exc:
+        return {"ok": False, "error": "Cannot start the web launcher: %s" % exc}
+
+    deadline = time.time() + 25.0
+    while time.time() < deadline:
+        p, info = _find_web(want)
+        if p is None and _web_alive(port):
+            p, info = port, {}
+        if p is not None:
+            _WEB_PROC = proc
+            _WEB_PORT = p
+            return {"ok": True, "already": False, "url": _url(p), "port": p,
+                    "build": (info or {}).get("build", want), "pid": proc.pid,
+                    "note": "; ".join(notes)}
+        if proc.poll() is not None:
+            return {"ok": False,
+                    "error": "Web launcher exited with code %s:\n%s\n\nLog: %s"
+                             % (proc.returncode, _tail(WEB_LOG), WEB_LOG)}
+        time.sleep(0.4)
+
+    return {"ok": False,
+            "error": "Web launcher did not answer within 25 s.\n%s\n\nLog: %s"
+                     % (_tail(WEB_LOG), WEB_LOG)}
+
+
+def _stop_web():
+    global _WEB_PROC
+    stopped = []
+    if _alive(_WEB_PROC) and _kill_pid(_WEB_PROC.pid):
+        stopped.append(_WEB_PROC.pid)
+    _WEB_PROC = None
+    for p in range(PORT, PORT + PORT_SCAN):
+        if not _port_busy(p):
+            continue
+        info = _web_info(p)
+        if info and info.get("pid") and _kill_pid(info["pid"]):
+            stopped.append(info["pid"])
+    return {"ok": True, "stopped": stopped}
+
+
+# ------------------------------------------------------------------ GUI launcher
 def _candidates():
     """Interpreters to try, best first. The SAME exe is probed and launched."""
     seen, out = set(), []
@@ -122,43 +347,6 @@ def _probe(exe):
     return False, ((r.stderr or "") + (r.stdout or "")).strip()[-700:]
 
 
-def _tail(path, limit=1600):
-    try:
-        return Path(path).read_text(encoding="utf-8", errors="replace")[-limit:].strip()
-    except Exception:
-        return ""
-
-
-def _alive(proc):
-    return proc is not None and proc.poll() is None
-
-
-def _spawn(exe, script, log_path):
-    with open(log_path, "ab") as fh:
-        fh.write(("\n===== %s  %s =====\n"
-                  % (time.strftime("%Y-%m-%d %H:%M:%S"), script.name)).encode("utf-8"))
-    with open(log_path, "ab", buffering=0) as fh:
-        return subprocess.Popen([exe, "-u", str(script)], cwd=str(TOOLS),
-                                stdin=subprocess.DEVNULL, stdout=fh,
-                                stderr=subprocess.STDOUT, env=_clean_env(),
-                                creationflags=NO_WINDOW)
-
-
-def _port_busy(port):
-    with socket.socket() as s:
-        s.settimeout(0.4)
-        return s.connect_ex(("127.0.0.1", port)) == 0
-
-
-def _web_alive():
-    try:
-        with urllib.request.urlopen(WEB_URL + "api/status", timeout=1.5) as r:
-            return r.status == 200 and b"running" in r.read(4096)
-    except Exception:
-        return False
-
-
-# ------------------------------------------------------------------ actions
 def _start_gui():
     global _GUI_PROC
     if _alive(_GUI_PROC):
@@ -178,7 +366,7 @@ def _start_gui():
             tried.append("[%s] cannot start: %s" % (label, exc))
             continue
 
-        deadline = time.time() + 4.0
+        deadline = time.time() + 5.0
         while time.time() < deadline and proc.poll() is None:
             time.sleep(0.2)
 
@@ -196,7 +384,8 @@ def _start_gui():
             "error": "No Python with a working tkinter was able to start the GUI.\n\n"
                      + "\n\n".join(tried)
                      + "\n\nFix: run tools\\install_tkinter_embedded.bat, "
-                       "or install Python from python.org.\n"
+                       "or install the same Python version ComfyUI uses.\n"
+                       "The web launcher works without tkinter.\n"
                        "Full log: %s" % GUI_LOG}
 
 
@@ -206,51 +395,21 @@ def _stop_gui():
         _GUI_PROC = None
         return {"ok": True, "running": False}
     pid = _GUI_PROC.pid
-    try:
-        if IS_WIN:
-            subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"],
-                           capture_output=True, creationflags=NO_WINDOW)
-        else:
-            _GUI_PROC.terminate()
-    except Exception as exc:
-        return {"ok": False, "error": str(exc)}
+    if not _kill_pid(pid):
+        return {"ok": False, "error": "Could not terminate pid %s" % pid}
     _GUI_PROC = None
     return {"ok": True, "running": False}
 
 
-def _start_web():
-    global _WEB_PROC
-    if _web_alive():
-        return {"ok": True, "already": True, "url": WEB_URL}
-    if not WEB_SCRIPT.exists():
-        return {"ok": False, "error": "Web launcher not found:\n%s" % WEB_SCRIPT}
-    if _port_busy(PORT):
-        return {"ok": False,
-                "error": "Port %d is used by another application.\n"
-                         "Set RELAYVSR_WEB_PORT to a free port and restart ComfyUI." % PORT}
-
-    exe = str(_console_exe(Path(sys.executable)))
-    try:
-        proc = _spawn(exe, WEB_SCRIPT, WEB_LOG)
-    except Exception as exc:
-        return {"ok": False, "error": "Cannot start the web launcher: %s" % exc}
-
-    deadline = time.time() + 8.0
-    while time.time() < deadline:
-        if _web_alive():
-            _WEB_PROC = proc
-            return {"ok": True, "already": False, "url": WEB_URL}
-        if proc.poll() is not None:
-            break
-        time.sleep(0.3)
-
-    return {"ok": False,
-            "error": "Web launcher did not come up:\n%s\n\nLog: %s"
-                     % (_tail(WEB_LOG), WEB_LOG)}
-
-
 def _status():
-    return {"gui": _alive(_GUI_PROC), "web": _web_alive(), "url": WEB_URL,
+    want = _web_build()
+    p, info = _find_web(want)
+    if p is None:
+        p, info = _find_web(None)
+    return {"gui": _alive(_GUI_PROC), "web": p is not None,
+            "url": _url(p if p is not None else _WEB_PORT),
+            "port": p, "web_build": (info or {}).get("build"),
+            "expected_build": want,
             "gui_log": str(GUI_LOG), "web_log": str(WEB_LOG)}
 
 
@@ -298,7 +457,12 @@ try:
     async def relayvsr_stop_gui(request):
         return web.json_response(await asyncio.to_thread(_stop_gui))
 
-    print("[RelayVSR] routes registered, tools = %s" % TOOLS)
+    @_routes.get("/relayvsr/stop_web")
+    async def relayvsr_stop_web(request):
+        return web.json_response(await asyncio.to_thread(_stop_web))
+
+    print("[RelayVSR] routes registered, web build %s, tools = %s"
+          % (_web_build(), TOOLS))
 except Exception as _exc:
     print("[RelayVSR] WARNING: routes not registered: %r" % (_exc,))
 
