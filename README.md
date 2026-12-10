@@ -5,7 +5,11 @@
 Chunked, OOM-safe, resolution-targeted video upscaling built on ComfyUI's **native RelayVSR nodes** — driven from a browser UI, a desktop GUI or the CLI. Batch folders, resume after crash, automatic x2/x4 model choice, per-chunk verification and cleanup.
 
 ## Why
+<p align="center">
+  <img src="docs/screenshot.png" alt="RelayVSR Autopilot web launcher" width="100%">
+</p>
 
+<p align="center"><sub>Web launcher: native Browse dialog, live pipeline, chunk grid, ETA and a colored log — no tkinter required.</sub></p>
 A native RelayVSR graph keeps the whole clip in RAM as float32 frames — roughly **100 MB per 4K frame**. Long videos simply die with OOM or freeze the machine.
 
 Autopilot splits the source into 2–30 s chunks, upscales each one through the ComfyUI API, verifies the resolution of every returned file, concatenates with ffmpeg and cleans up the temp files. Peak memory is bounded by the chunk length, not by the video length.
